@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ប្រព័ន្ធគ្រប់គ្រងបញ្ជីភ្ញៀវមង្គលការ</title>
+  <!-- Google Fonts (Kantumruy Pro) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background-color: #fbf7f5;
+    }
+  </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen">
+
+  <!-- Header Section -->
+  <header class="bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-md py-6 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🌸</span>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold">ប្រព័ន្ធគ្រប់គ្រងបញ្ជីភ្ញៀវមង្គលការ</h1>
+          <p class="text-xs text-rose-100 mt-1">រៀបចំ និងកត់ត្រាវត្តមានភ្ញៀវកិត្តិយសរបស់លោកអ្នក</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <p id="currentDate" class="text-sm text-rose-100"></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    
+    <!-- 5. Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <!-- Card 1: Total Registered Guests -->
+      <div class="bg-white rounded-2xl shadow-sm border border-rose-100 p-6 flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm font-medium">ចំនួនភ្ញៀវចុះឈ្មោះ</p>
+          <h3 id="statTotalGuests" class="text-3xl font-bold text-rose-600 mt-1">0</h3>
+        </div>
+        <div class="w-12 h-12 bg-rose-50 rounded-full flex items-center justify-center text-rose-500 text-xl">
+          <i class="fa-solid fa-address-book"></i>
+        </div>
+      </div>
+
+      <!-- Card 2: Total Attendees -->
+      <div class="bg-white rounded-2xl shadow-sm border border-rose-100 p-6 flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm font-medium">ចំនួនអ្នកចូលរួមសរុប</p>
+          <h3 id="statTotalAttendees" class="text-3xl font-bold text-teal-600 mt-1">0</h3>
+        </div>
+        <div class="w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center text-teal-500 text-xl">
+          <i class="fa-solid fa-users"></i>
+        </div>
+      </div>
+
+      <!-- Card 3: Total Gift Money -->
+      <div class="bg-white rounded-2xl shadow-sm border border-rose-100 p-6 flex items-center justify-between">
+        <div>
+          <p class="text-gray-500 text-sm font-medium">ប្រាក់ចងដៃសរុប</p>
+          <h3 id="statTotalGifts" class="text-3xl font-bold text-amber-600 mt-1">$0</h3>
+        </div>
+        <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-amber-500 text-xl">
+          <i class="fa-solid fa-hand-holding-dollar"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Left side: Register/Edit Form -->
+      <div id="formSection" class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-rose-100 p-6 self-start">
+        <div class="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
+          <i class="fa-solid fa-user-plus text-rose-500 text-lg"></i>
+          <h2 id="formTitle" class="text-lg font-semibold text-gray-700">ចុះឈ្មោះភ្ញៀវថ្មី</h2>
+        </div>
+
+        <!-- 1. Form Inputs -->
+        <form id="guestForm" class="space-y-4">
+          <input type="hidden" id="guestId" value="">
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-600 mb-1">ឈ្មោះភ្ញៀវ <span class="text-rose-500">*</span></label>
+            <input type="text" id="guestName" required class="w-full rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 p-2.5 transition text-sm" placeholder="ឧ. សុខ វិសាល">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-600 mb-1">លេខទូរស័ព្ទ</label>
+              <input type="text" id="guestPhone" class="w-full rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 p-2.5 transition text-sm" placeholder="ឧ. 012 345 678">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-600 mb-1">ប្រភេទទំនាក់ទំនង</label>
+              <select id="guestRelation" class="w-full rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 p-2.5 transition text-sm bg-white">
+                <option value="ខាងកូនកំលោះ">ខាងកូនកំលោះ</option>
+                <option value="ខាងកូនក្រមុំ">ខាងកូនក្រមុំ</option>
+                <option value="មិត្តភក្តិ">មិត្តភក្តិ</option>
+                <option value="រួមការងារ">រួមការងារ</option>
+                <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-600 mb-1">ចំនួនអ្នកមកជាមួយ</label>
+              <input type="number" id="accompanyCount" min="0" value="0" class="w-full rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 p-2.5 transition text-sm">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-600 mb-1">ចំនួនប្រាក់ចងដៃ ($)</label>
+              <input type="number" id="giftMoney" min="0" value="0" class="w-full rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 p-2.5 transition text-sm" placeholder="0">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-600 mb-1">អាស័យដ្ឋាន</label>
+            <input type="text" id="guestAddress" class="w-full rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 p-2.5 transition text-sm" placeholder="ឧ. ភ្នំពេញ">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-600 mb-1">កំណត់សម្គាល់</label>
+            <textarea id="guestNotes" rows="2" class="w-full rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 p-2.5 transition text-sm" placeholder="កំណត់សម្គាល់បន្ថែម..."></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
+            <button type="button" id="btnCancel" class="hidden px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-sm transition font-medium">
+              បោះបង់
+            </button>
+            <button type="submit" id="btnSubmit" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm transition font-medium shadow-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-floppy-disk"></i> រក្សាទុក
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right side: Guest List -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-rose-100 p-6">
+        
+        <!-- Search and Actions Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 mb-6">
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </span>
+            <!-- 4. Search Form -->
+            <input type="text" id="searchBar" class="w-full rounded-xl border border-gray-200 pl-9 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400" placeholder="ស្វែងរកតាមឈ្មោះ ឬលេខទូរស័ព្ទ...">
+          </div>
+          <div>
+            <span class="text-xs text-gray-500" id="searchResultsCount"></span>
+          </div>
+        </div>
+
+        <!-- 2. Guest List Table -->
+        <div class="overflow-x-auto border border-gray-100 rounded-xl">
+          <table class="min-w-full divide-y divide-gray-100 text-left">
+            <thead class="bg-rose-50/50 text-gray-600 text-xs font-semibold tracking-wider">
+              <tr>
+                <th class="px-4 py-3 text-center">ល.រ</th>
+                <th class="px-4 py-3">ឈ្មោះភ្ញៀវ</th>
+                <th class="px-4 py-3">ព័ត៌មានទំនាក់ទំនង</th>
+                <th class="px-4 py-3 text-center">អ្នករួមដំណើរ</th>
+                <th class="px-4 py-3 text-right">ប្រាក់ចងដៃ</th>
+                <th class="px-4 py-3 text-center">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="guestTableBody" class="divide-y divide-gray-100 text-sm text-gray-700">
+              <!-- Rendered Dynamically via JS -->
+            </tbody>
+          </table>
+          <div id="emptyState" class="hidden py-12 text-center text-gray-400">
+            <i class="fa-solid fa-users-slash text-4xl mb-2 text-gray-300"></i>
+            <p class="text-sm">មិនទាន់មានទិន្នន័យភ្ញៀវឡើយ</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-gray-100 py-6 mt-12 text-center text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>រៀបចំដោយក្តីស្រឡាញ់ សម្រាប់កម្មវិធីមង្គលការដ៏មានន័យ</p>
+    </div>
+  </footer>
+
+  <!-- Script logic for Data & State Management -->
+  <script>
+    // 6. Local Storage Setup
+    const STORAGE_KEY = 'wedding_guests_data';
+    let guests = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let editingId = null;
+
+    // DOM Elements
+    const guestForm = document.getElementById('guestForm');
+    const guestIdInput = document.getElementById('guestId');
+    const guestNameInput = document.getElementById('guestName');
+    const guestPhoneInput = document.getElementById('guestPhone');
+    const guestRelationSelect = document.getElementById('guestRelation');
+    const accompanyCountInput = document.getElementById('accompanyCount');
+    const giftMoneyInput = document.getElementById('giftMoney');
+    const guestAddressInput = document.getElementById('guestAddress');
+    const guestNotesInput = document.getElementById('guestNotes');
+    
+    const formTitle = document.getElementById('formTitle');
+    const btnSubmit = document.getElementById('btnSubmit');
+    const btnCancel = document.getElementById('btnCancel');
+    
+    const guestTableBody = document.getElementById('guestTableBody');
+    const searchBar = document.getElementById('searchBar');
+    const searchResultsCount = document.getElementById('searchResultsCount');
+    const emptyState = document.getElementById('emptyState');
+
+    // Display Current Date
+    const today = new Date();
+    const formattedDate = today.toLocaleDateString('km-KH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('currentDate').innerText = formattedDate;
+
+    // Save data back to Local Storage
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+      renderApp();
+    }
+
+    // Handle Adding or Editing Guest
+    guestForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const guestData = {
+        id: editingId ? editingId : Date.now().toString(),
+        name: guestNameInput.value.trim(),
+        phone: guestPhoneInput.value.trim(),
+        relation: guestRelationSelect.value,
+        accompany: parseInt(accompanyCountInput.value) || 0,
+        gift: parseFloat(giftMoneyInput.value) || 0,
+        address: guestAddressInput.value.trim(),
+        notes: guestNotesInput.value.trim()
+      };
+
+      if (editingId) {
+        // Edit mode
+        guests = guests.map(guest => guest.id === editingId ? guestData : guest);
+        editingId = null;
+      } else {
+        // Add mode
+        guests.push(guestData);
+      }
+
+      saveData();
+      resetForm();
+    });
+
+    // Edit Functionality
+    window.editGuest = function(id) {
+      const targetGuest = guests.find(g => g.id === id);
+      if (!targetGuest) return;
+
+      editingId = id;
+      guestIdInput.value = targetGuest.id;
+      guestNameInput.value = targetGuest.name;
+      guestPhoneInput.value = targetGuest.phone;
+      guestRelationSelect.value = targetGuest.relation;
+      accompanyCountInput.value = targetGuest.accompany;
+      giftMoneyInput.value = targetGuest.gift;
+      guestAddressInput.value = targetGuest.address;
+      guestNotesInput.value = targetGuest.notes;
+
+      // Update Form UI
+      formTitle.innerHTML = `<i class="fa-solid fa-user-pen text-rose-500 text-lg"></i> កែប្រែព័ត៌មានភ្ញៀវ`;
+      btnSubmit.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> កែប្រែ`;
+      btnCancel.classList.remove('hidden');
+
+      // Scroll to form smoothly (Useful on small screens)
+      document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Cancel Editing
+    btnCancel.addEventListener('click', resetForm);
+
+    function resetForm() {
+      editingId = null;
+      guestForm.reset();
+      guestIdInput.value = '';
+      formTitle.innerHTML = `<i class="fa-solid fa-user-plus text-rose-500 text-lg"></i> ចុះឈ្មោះភ្ញៀវថ្មី`;
+      btnSubmit.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> រក្សាទុក`;
+      btnCancel.classList.add('hidden');
+    }
+
+    // Delete Functionality
+    window.deleteGuest = function(id) {
+      if (confirm('តើអ្នកពិតជាចង់លុបទិន្នន័យភ្ញៀវម្នាក់នេះមែនទេ?')) {
+        guests = guests.filter(g => g.id !== id);
+        saveData();
+        // If they were editing the guest that was deleted
+        if (editingId === id) {
+          resetForm();
+        }
+      }
+    }
+
+    // Live Search Event
+    searchBar.addEventListener('input', function() {
+      renderTable();
+    });
+
+    // Render Statistics & Table List
+    function renderApp() {
+      renderStats();
+      renderTable();
+    }
+
+    // Render Statistics (Item 5)
+    function renderStats() {
+      const totalGuests = guests.length;
+      
+      // Accompany count + Guest itself
+      const totalAttendees = guests.reduce((acc, current) => {
+        return acc + 1 + (parseInt(current.accompany) || 0);
+      }, 0);
+
+      const totalGifts = guests.reduce((acc, current) => {
+        return acc + (parseFloat(current.gift) || 0);
+      }, 0);
+
+      document.getElementById('statTotalGuests').innerText = totalGuests.toLocaleString('km-KH');
+      document.getElementById('statTotalAttendees').innerText = totalAttendees.toLocaleString('km-KH');
+      document.getElementById('statTotalGifts').innerText = `$${totalGifts.toLocaleString('en-US', { minimumFractionDigits: 0 })}`;
+    }
+
+    // Render Table Data (Item 2, 3, 4)
+    function renderTable() {
+      const searchQuery = searchBar.value.trim().toLowerCase();
+      
+      const filteredGuests = guests.filter(g => {
+        return g.name.toLowerCase().includes(searchQuery) || g.phone.toLowerCase().includes(searchQuery);
+      });
+
+      // Update Search Match Counts
+      if (searchQuery !== '') {
+        searchResultsCount.innerText = `រកឃើញចំនួន៖ ${filteredGuests.length} នាក់`;
+      } else {
+        searchResultsCount.innerText = '';
+      }
+
+      guestTableBody.innerHTML = '';
+
+      if (filteredGuests.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      filteredGuests.forEach((guest, index) => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-rose-50/20 transition-colors";
+
+        tr.innerHTML = `
+          <td class="px-4 py-3.5 text-center text-xs text-gray-400 font-medium">${index + 1}</td>
+          <td class="px-4 py-3.5">
+            <div class="font-medium text-gray-900">${guest.name}</div>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-2xs font-medium bg-rose-50 text-rose-600 border border-rose-100 mt-1">
+              ${guest.relation}
+            </span>
+          </td>
+          <td class="px-4 py-3.5">
+            <div class="text-xs text-gray-500">
+              <i class="fa-solid fa-phone text-gray-400 mr-1"></i> ${guest.phone || 'គ្មានលេខ'}
+            </div>
+            <div class="text-xs text-gray-400 mt-0.5">
+              <i class="fa-solid fa-location-dot text-gray-400 mr-1.5"></i> ${guest.address || 'គ្មានព័ត៌មាន'}
+            </div>
+            ${guest.notes ? `<p class="text-2xs text-amber-600 bg-amber-50/50 rounded-lg p-1 mt-1 border border-amber-100/30"><strong>កំណត់សម្គាល់៖</strong> ${guest.notes}</p>` : ''}
+          </td>
+          <td class="px-4 py-3.5 text-center font-semibold text-gray-700">+${guest.accompany}</td>
+          <td class="px-4 py-3.5 text-right font-semibold text-emerald-600">
+            $${parseFloat(guest.gift).toLocaleString('en-US', { minimumFractionDigits: 0 })}
+          </td>
+          <td class="px-4 py-3.5 text-center">
+            <div class="flex items-center justify-center gap-2">
+              <button onclick="editGuest('${guest.id}')" class="p-1.5 text-blue-500 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition" title="កែប្រែ">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="deleteGuest('${guest.id}')" class="p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg transition" title="លុប">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        guestTableBody.appendChild(tr);
+      });
+    }
+
+    // Initial load of statistics and list
+    renderApp();
+  </script>
+</body>
+</html>
